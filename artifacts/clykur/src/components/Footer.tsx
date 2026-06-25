@@ -1,69 +1,105 @@
+import { Link } from "wouter";
+
 export default function Footer() {
+  const company = [
+    { label: "About Us", href: "/about" },
+    { label: "Projects", href: "/projects" },
+    { label: "Careers", href: "/careers" },
+    { label: "Contact", href: "/contact" },
+  ];
+
+  const services = [
+    { label: "Precision Mfg", href: "/services/precision-manufacturing" },
+    { label: "Automation", href: "/services/automation" },
+    { label: "Rapid Prototyping", href: "/services/rapid-prototyping" },
+    { label: "Supply Chain", href: "/services/supply-chain" },
+  ];
+
   return (
-    <footer className="bg-[#050505] border-t-2 border-border pt-20 pb-10">
+    <footer className="bg-[#050505] border-t-2 border-white pt-20 pb-10">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
+
+          {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="text-4xl font-black tracking-widest text-primary mb-6">CLYKUR</div>
-            <p className="text-secondary max-w-sm mb-8">
+            <Link href="/" className="inline-block text-4xl font-black tracking-widest text-white mb-6 hover:text-[#F97316] transition-colors">
+              CLYKUR
+            </Link>
+            <p className="text-[#A1A1AA] max-w-sm mb-8 font-medium">
               Precision engineering and heavy-duty manufacturing solutions for the world's most demanding industries.
             </p>
             <div className="flex gap-4">
-              <div className="w-12 h-12 border-2 border-border flex items-center justify-center hover:border-accent hover:text-accent cursor-pointer transition-colors">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-testid="link-linkedin"
+                className="w-12 h-12 border-2 border-white flex items-center justify-center font-bold hover:border-[#F97316] hover:text-[#F97316] transition-colors text-sm">
                 in
-              </div>
-              <div className="w-12 h-12 border-2 border-border flex items-center justify-center hover:border-accent hover:text-accent cursor-pointer transition-colors">
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" data-testid="link-twitter"
+                className="w-12 h-12 border-2 border-white flex items-center justify-center font-bold hover:border-[#F97316] hover:text-[#F97316] transition-colors text-sm">
                 X
-              </div>
+              </a>
             </div>
           </div>
-          
+
+          {/* Company */}
           <div>
-            <h4 className="text-lg font-bold tracking-widest uppercase mb-6 text-[#FACC15]">Company</h4>
+            <h4 className="text-sm font-black tracking-[0.3em] uppercase mb-8 text-[#FACC15]">Company</h4>
             <ul className="space-y-4">
-              <li><a href="#about" className="text-secondary hover:text-primary transition-colors font-medium">About Us</a></li>
-              <li><a href="#projects" className="text-secondary hover:text-primary transition-colors font-medium">Projects</a></li>
-              <li><a href="#" className="text-secondary hover:text-primary transition-colors font-medium">Careers</a></li>
-              <li><a href="#contact" className="text-secondary hover:text-primary transition-colors font-medium">Contact</a></li>
+              {company.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} data-testid={`link-footer-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="text-[#A1A1AA] hover:text-white font-medium transition-colors hover:translate-x-1 inline-block">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
+
+          {/* Services */}
           <div>
-            <h4 className="text-lg font-bold tracking-widest uppercase mb-6 text-[#FACC15]">Services</h4>
+            <h4 className="text-sm font-black tracking-[0.3em] uppercase mb-8 text-[#FACC15]">Services</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="text-secondary hover:text-primary transition-colors font-medium">Precision Mfg</a></li>
-              <li><a href="#" className="text-secondary hover:text-primary transition-colors font-medium">Automation</a></li>
-              <li><a href="#" className="text-secondary hover:text-primary transition-colors font-medium">Rapid Prototyping</a></li>
-              <li><a href="#" className="text-secondary hover:text-primary transition-colors font-medium">Supply Chain</a></li>
+              {services.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} data-testid={`link-footer-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="text-[#A1A1AA] hover:text-white font-medium transition-colors hover:translate-x-1 inline-block">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
+
+          {/* Newsletter */}
           <div>
-            <h4 className="text-lg font-bold tracking-widest uppercase mb-6 text-[#FACC15]">Newsletter</h4>
-            <p className="text-secondary mb-4 text-sm">Industrial insights to your inbox.</p>
-            <form className="flex flex-col gap-2" onSubmit={(e) => e.preventDefault()}>
-              <input 
-                type="email" 
-                placeholder="EMAIL ADDRESS" 
-                className="bg-transparent border-2 border-border p-3 text-white outline-none focus:border-accent uppercase text-sm"
+            <h4 className="text-sm font-black tracking-[0.3em] uppercase mb-8 text-[#FACC15]">Newsletter</h4>
+            <p className="text-[#A1A1AA] mb-6 text-sm font-medium">Industrial insights to your inbox.</p>
+            <form className="flex flex-col gap-0 border-2 border-white" onSubmit={(e) => e.preventDefault()}>
+              <input
+                type="email"
+                placeholder="EMAIL ADDRESS"
+                data-testid="input-newsletter-email"
+                className="bg-transparent border-b-2 border-white px-4 py-3 text-white outline-none focus:border-[#F97316] uppercase text-xs tracking-widest placeholder-[#444]"
               />
-              <button 
-                type="submit" 
-                className="bg-primary text-black font-bold uppercase p-3 hover:bg-accent hover:text-white transition-colors border-2 border-primary hover:border-accent"
+              <button
+                type="submit"
+                data-testid="button-newsletter-subscribe"
+                className="bg-white text-black font-black uppercase py-3 text-xs tracking-[0.3em] hover:bg-[#F97316] hover:text-white transition-colors"
               >
                 Subscribe
               </button>
             </form>
           </div>
         </div>
-        
-        <div className="border-t-2 border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-secondary text-sm font-medium">
-            &copy; {new Date().getFullYear()} CLYKUR MANUFACTURING. ALL RIGHTS RESERVED.
+
+        {/* Bottom bar */}
+        <div className="border-t-2 border-[#111111] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-[#A1A1AA] text-xs font-medium tracking-widest">
+            &copy; {new Date().getFullYear()} CLYKUR MANUFACTURING COMPANY. ALL RIGHTS RESERVED.
           </div>
-          <div className="flex gap-6 text-sm font-medium text-secondary">
-            <a href="#" className="hover:text-primary">PRIVACY POLICY</a>
-            <a href="#" className="hover:text-primary">TERMS OF SERVICE</a>
+          <div className="flex gap-8 text-xs font-bold tracking-widest text-[#A1A1AA]">
+            <a href="#" className="hover:text-white transition-colors">PRIVACY POLICY</a>
+            <a href="#" className="hover:text-white transition-colors">TERMS OF SERVICE</a>
           </div>
         </div>
       </div>
