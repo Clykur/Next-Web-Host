@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,19 +16,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "HOME", href: "/" },
-    { label: "ABOUT", href: "#about" },
-    { label: "CAPABILITIES", href: "#capabilities" },
-    { label: "INDUSTRIES", href: "#industries" },
-    { label: "PROJECTS", href: "#projects" },
-    { label: "CONTACT", href: "#contact" },
-  ];
-
   return (
     <header
       className={`fixed top-0 w-full z-40 transition-all duration-300 border-b-2 border-border ${
-        scrolled ? "bg-background/90 backdrop-blur-md py-4" : "bg-background py-6"
+        scrolled ? "bg-[#050505]/90 backdrop-blur-md py-4" : "bg-[#050505] py-6"
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
@@ -37,21 +29,66 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm font-bold tracking-widest hover:text-accent transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="border-2 border-accent text-accent px-6 py-2 font-bold tracking-widest hover:bg-accent hover:text-white transition-colors"
+          <div 
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('company')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <span className="text-sm font-bold tracking-widest cursor-pointer hover:text-accent transition-colors py-2">
+              COMPANY
+            </span>
+            {activeDropdown === 'company' && (
+              <div className="absolute top-full left-0 mt-2 w-48 bg-[#0D0D0D] border-2 border-border flex flex-col z-50">
+                <Link href="/about" className="px-4 py-3 text-sm font-bold tracking-widest hover:text-accent hover:border-l-2 hover:border-accent transition-all">
+                  ABOUT US
+                </Link>
+                <Link href="/careers" className="px-4 py-3 text-sm font-bold tracking-widest hover:text-accent hover:border-l-2 hover:border-accent transition-all">
+                  CAREERS
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <Link href="/projects" className="text-sm font-bold tracking-widest hover:text-accent transition-colors">
+            PROJECTS
+          </Link>
+
+          <div 
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('services')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <span className="text-sm font-bold tracking-widest cursor-pointer hover:text-accent transition-colors py-2">
+              SERVICES
+            </span>
+            {activeDropdown === 'services' && (
+              <div className="absolute top-full left-0 mt-2 w-64 bg-[#0D0D0D] border-2 border-border flex flex-col z-50">
+                <Link href="/services/precision-manufacturing" className="px-4 py-3 text-sm font-bold tracking-widest hover:text-accent hover:border-l-2 hover:border-accent transition-all">
+                  PRECISION MFG
+                </Link>
+                <Link href="/services/automation" className="px-4 py-3 text-sm font-bold tracking-widest hover:text-accent hover:border-l-2 hover:border-accent transition-all">
+                  AUTOMATION
+                </Link>
+                <Link href="/services/rapid-prototyping" className="px-4 py-3 text-sm font-bold tracking-widest hover:text-accent hover:border-l-2 hover:border-accent transition-all">
+                  RAPID PROTOTYPING
+                </Link>
+                <Link href="/services/supply-chain" className="px-4 py-3 text-sm font-bold tracking-widest hover:text-accent hover:border-l-2 hover:border-accent transition-all">
+                  SUPPLY CHAIN
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <Link href="/contact" className="text-sm font-bold tracking-widest hover:text-accent transition-colors">
+            CONTACT
+          </Link>
+
+          <Link
+            href="/contact"
+            className="border-2 border-accent text-accent px-6 py-2 font-bold tracking-widest hover:bg-accent hover:text-[#000000] transition-colors"
           >
             GET A QUOTE
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Nav Toggle */}
@@ -69,25 +106,47 @@ export default function Navbar() {
         <motion.nav
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:hidden absolute top-full left-0 w-full bg-background border-b-2 border-border flex flex-col p-6 gap-6"
+          className="lg:hidden absolute top-full left-0 w-full h-[calc(100vh-80px)] overflow-y-auto bg-[#050505] border-t-2 border-border flex flex-col p-6 gap-6 z-50"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-lg font-bold tracking-widest hover:text-accent transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="border-2 border-accent text-accent px-6 py-3 font-bold tracking-widest text-center hover:bg-accent hover:text-white transition-colors"
+          <div className="text-xs text-secondary font-bold tracking-widest mb-2">COMPANY</div>
+          <Link href="/about" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            ABOUT US
+          </Link>
+          <Link href="/careers" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            CAREERS
+          </Link>
+
+          <div className="text-xs text-secondary font-bold tracking-widest mt-4 mb-2">WORK</div>
+          <Link href="/projects" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            PROJECTS
+          </Link>
+
+          <div className="text-xs text-secondary font-bold tracking-widest mt-4 mb-2">SERVICES</div>
+          <Link href="/services/precision-manufacturing" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            PRECISION MFG
+          </Link>
+          <Link href="/services/automation" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            AUTOMATION
+          </Link>
+          <Link href="/services/rapid-prototyping" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            RAPID PROTOTYPING
+          </Link>
+          <Link href="/services/supply-chain" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            SUPPLY CHAIN
+          </Link>
+
+          <div className="text-xs text-secondary font-bold tracking-widest mt-4 mb-2">CONNECT</div>
+          <Link href="/contact" className="text-xl font-bold tracking-widest hover:text-accent transition-colors pl-4 border-l-2 border-border" onClick={() => setMobileMenuOpen(false)}>
+            CONTACT
+          </Link>
+
+          <Link
+            href="/contact"
+            className="mt-8 border-2 border-accent text-accent px-6 py-4 font-bold tracking-widest text-center hover:bg-accent hover:text-[#000000] transition-colors"
             onClick={() => setMobileMenuOpen(false)}
           >
             GET A QUOTE
-          </a>
+          </Link>
         </motion.nav>
       )}
     </header>
