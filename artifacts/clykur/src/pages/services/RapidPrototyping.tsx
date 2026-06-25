@@ -1,82 +1,108 @@
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 
-const technologies = [
-  "SLA 3D Printing",
-  "SLS Nylon Printing",
-  "FDM",
-  "CNC Prototype Machining",
-  "Sheet Metal Prototyping",
-  "Vacuum Casting",
-];
+const fadeUp = { hidden: { opacity: 0, y: 50 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } };
 
 const metrics = [
-  { label: "Lead Time", value: "3–5 Days" },
-  { label: "Iterations", value: "Unlimited" },
-  { label: "Technologies", value: "8+" },
-  { label: "Materials Available", value: "120+" },
+  { label: "Lead Time", value: "3–5 Days", color: "#F97316" },
+  { label: "Iterations", value: "Unlimited", color: "#22C55E" },
+  { label: "Technologies", value: "8+", color: "#FACC15" },
+  { label: "Materials Available", value: "120+", color: "#F97316" },
+];
+
+const technologies = [
+  { num: "01", name: "SLA 3D Printing", desc: "High-resolution stereolithography for functional prototypes with fine surface detail." },
+  { num: "02", name: "SLS Nylon Printing", desc: "Selective laser sintering — durable, snap-fit geometry, no support structures." },
+  { num: "03", name: "FDM", desc: "Fused deposition modelling for large-volume concept models and fit checks." },
+  { num: "04", name: "CNC Prototype Machining", desc: "Machined metal prototypes in production-representative material grades." },
+  { num: "05", name: "Sheet Metal Prototyping", desc: "Laser-cut and press-formed sheet metal parts within 48 hours." },
+  { num: "06", name: "Vacuum Casting", desc: "Polyurethane casting from silicone moulds — up to 25 parts per tool." },
 ];
 
 const timeline = [
-  { day: "Day 1", label: "Brief" },
-  { day: "Day 2", label: "CAD" },
-  { day: "Day 3", label: "Production" },
-  { day: "Day 4", label: "QC" },
-  { day: "Day 5", label: "Delivery" },
+  { day: "Day 1", label: "Brief", color: "#F97316" },
+  { day: "Day 2", label: "CAD", color: "#FACC15" },
+  { day: "Day 3", label: "Production", color: "#F97316" },
+  { day: "Day 4", label: "QC", color: "#22C55E" },
+  { day: "Day 5", label: "Delivery", color: "#22C55E" },
 ];
 
 export default function RapidPrototyping() {
+  const { scrollYProgress } = useScroll();
+
   return (
     <div className="relative bg-[#050505] min-h-screen text-white overflow-x-hidden selection:bg-[#F97316] selection:text-white">
+      <motion.div className="fixed top-0 left-0 right-0 h-[3px] bg-[#F97316] z-50 origin-left" style={{ scaleX: scrollYProgress }} />
       <Navbar />
 
-      <main className="pt-32">
-        {/* Page Hero */}
-        <section className="relative py-24 px-6 container mx-auto overflow-hidden">
-          <div className="absolute top-0 right-0 text-[180px] font-black text-[#111111] z-0 select-none pointer-events-none leading-none">
-            03
+      <main>
+        {/* HERO */}
+        <section className="relative min-h-[70vh] flex items-end border-b-2 border-white overflow-hidden">
+          <div className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          <div className="absolute top-8 right-8 font-black text-[clamp(120px,18vw,260px)] leading-none text-[#0D0D0D] select-none pointer-events-none">03</div>
+          <div className="relative z-10 container mx-auto px-6 pb-16 pt-40">
+            <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+              <div className="inline-flex items-center gap-3 border-2 border-[#22C55E] px-4 py-2 mb-8">
+                <div className="w-2 h-2 bg-[#22C55E]" />
+                <span className="text-[#22C55E] font-bold text-xs tracking-[0.3em] uppercase">Services / Rapid Prototyping</span>
+              </div>
+              <h1 className="text-[clamp(40px,8vw,100px)] font-black uppercase tracking-tighter leading-none mb-6">
+                Rapid<br /><span className="text-[#F97316]">Prototyping</span>
+              </h1>
+              <p className="text-xl text-[#A1A1AA] font-medium max-w-lg">From sketch to part in days — not months.</p>
+            </motion.div>
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="relative z-10 max-w-3xl"
-          >
-            <div className="text-[#F97316] font-bold tracking-widest uppercase text-sm mb-4">Services</div>
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6 leading-none">
-              Rapid<br />Prototyping
-            </h1>
-            <p className="text-xl text-[#A1A1AA] font-medium max-w-xl">
-              From sketch to part in days — not months.
-            </p>
-          </motion.div>
+          <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#22C55E]" />
         </section>
 
-        {/* Overview + Metrics */}
-        <section className="py-16 border-y-2 border-white bg-[#0D0D0D]">
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-16"
-            >
-              <div>
-                <h2 className="text-3xl font-black uppercase tracking-widest mb-6 border-b-2 border-white pb-4">Overview</h2>
+        {/* OVERVIEW + METRICS */}
+        <section className="border-b-2 border-white">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+            <div className="grid grid-cols-1 lg:grid-cols-2 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-white">
+              <div className="p-12 lg:p-16 bg-[#0D0D0D]">
+                <div className="text-[#F97316] font-bold tracking-[0.3em] uppercase text-xs mb-6">Overview</div>
+                <h2 className="text-4xl font-black uppercase tracking-tight leading-none mb-8">Speed to insight<br />wins markets.</h2>
                 <p className="text-lg text-[#A1A1AA] font-medium leading-relaxed mb-6">
-                  Speed to insight is a competitive advantage. Clykur's rapid prototyping division compresses the traditional weeks-long development cycle into days, giving engineering teams physical parts in hand before the market window closes.
+                  Clykur's rapid prototyping division compresses the traditional weeks-long development cycle into days, giving engineering teams physical parts in hand before the market window closes.
                 </p>
                 <p className="text-lg text-[#A1A1AA] font-medium leading-relaxed">
                   We accept native CAD files in all major formats and return production-representative prototypes using the same material families as your final production run — ensuring design validation is real, not simulated.
                 </p>
               </div>
-              <div className="border-2 border-white divide-y-2 divide-white">
-                {metrics.map((m) => (
-                  <div key={m.label} className="flex items-center justify-between px-6 py-5">
-                    <span className="text-xs font-bold tracking-widest uppercase text-[#A1A1AA]">{m.label}</span>
-                    <span className="text-xl font-black text-[#FACC15]">{m.value}</span>
+              <div className="bg-[#050505]">
+                <div className="border-b-2 border-white px-12 py-6">
+                  <span className="text-xs font-black tracking-[0.3em] uppercase text-[#A1A1AA]">Service Metrics</span>
+                </div>
+                <div className="divide-y-2 divide-white">
+                  {metrics.map((m) => (
+                    <div key={m.label} className="flex items-center justify-between px-12 py-6 hover:bg-[#0D0D0D] transition-colors">
+                      <span className="text-xs font-black tracking-[0.25em] uppercase text-[#A1A1AA]">{m.label}</span>
+                      <span className="text-2xl font-black" style={{ color: m.color }}>{m.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* TECHNOLOGIES */}
+        <section className="border-b-2 border-white bg-[#0D0D0D]">
+          <div className="container mx-auto px-6 py-24">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="flex items-end justify-between border-b-2 border-white pb-8 mb-16">
+                <h2 className="text-5xl font-black uppercase tracking-tighter">Technologies</h2>
+                <span className="text-[#A1A1AA] font-bold tracking-[0.2em] uppercase text-xs">06 Methods</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white border-2 border-white">
+                {technologies.map((t) => (
+                  <div key={t.num} className="bg-[#111111] p-10 hover:bg-[#050505] transition-colors group flex flex-col gap-4">
+                    <div className="text-[clamp(48px,5vw,72px)] font-black leading-none text-[#1a1a1a] group-hover:text-[#F97316] transition-colors">{t.num}</div>
+                    <h3 className="text-xl font-black uppercase tracking-wide">{t.name}</h3>
+                    <p className="text-[#A1A1AA] font-medium text-sm leading-relaxed">{t.desc}</p>
                   </div>
                 ))}
               </div>
@@ -84,44 +110,19 @@ export default function RapidPrototyping() {
           </div>
         </section>
 
-        {/* Technologies */}
-        <section className="py-24 container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl font-black uppercase tracking-widest mb-12">Technologies</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white">
-              {technologies.map((tech, i) => (
-                <div key={tech} className="bg-[#111111] p-8 flex items-start gap-4 hover:bg-[#0D0D0D] transition-colors group">
-                  <div className="text-2xl font-black text-[#333] group-hover:text-[#F97316] transition-colors">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <div className="font-black text-lg uppercase tracking-wide">{tech}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Timeline */}
-        <section className="py-16 bg-[#0D0D0D] border-y-2 border-white">
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-2xl font-black uppercase tracking-widest mb-12">5-Day Timeline</h2>
-              <div className="grid grid-cols-5 gap-px bg-white border-2 border-white">
-                {timeline.map((t, i) => (
-                  <div key={t.day} className="bg-[#111111] p-6 text-center">
-                    <div className="text-[#F97316] font-bold text-xs tracking-widest uppercase mb-3">{t.day}</div>
-                    <div className="text-xl font-black uppercase tracking-wide">{t.label}</div>
-                    {i < timeline.length - 1 && (
-                      <div className="mt-4 text-[#333] font-black text-lg">→</div>
-                    )}
+        {/* TIMELINE */}
+        <section className="border-b-2 border-white">
+          <div className="container mx-auto px-6 py-24">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="flex items-end justify-between border-b-2 border-white pb-8 mb-16">
+                <h2 className="text-5xl font-black uppercase tracking-tighter">5-Day Timeline</h2>
+                <span className="text-[#A1A1AA] font-bold tracking-[0.2em] uppercase text-xs">Standard Track</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-px bg-white border-2 border-white">
+                {timeline.map((t) => (
+                  <div key={t.day} className="bg-[#0D0D0D] p-10 hover:bg-[#111111] transition-colors group text-center">
+                    <div className="font-black text-xs tracking-[0.3em] uppercase mb-4" style={{ color: t.color }}>{t.day}</div>
+                    <div className="text-3xl font-black uppercase">{t.label}</div>
                   </div>
                 ))}
               </div>
@@ -130,18 +131,15 @@ export default function RapidPrototyping() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 bg-[#F97316]">
-          <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+        <section className="bg-[#F97316]">
+          <div className="container mx-auto px-6 py-24 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
             <div>
-              <h2 className="text-4xl font-black uppercase tracking-tight text-white">Need a Part Fast?</h2>
-              <p className="text-white/80 font-medium mt-2">Upload your CAD file and get a quote within 2 hours.</p>
+              <div className="text-black/50 font-bold tracking-[0.3em] uppercase text-xs mb-4">Rapid Prototyping</div>
+              <h2 className="text-[clamp(36px,6vw,72px)] font-black uppercase tracking-tighter leading-none text-black">Need a Part Fast?</h2>
             </div>
-            <Link
-              href="/contact"
-              data-testid="link-get-quote-prototyping"
-              className="bg-white text-[#F97316] border-2 border-white px-10 py-4 font-black tracking-widest uppercase text-lg hover:bg-transparent hover:text-white transition-all shrink-0"
-            >
-              Get a Quote
+            <Link href="/contact" data-testid="link-get-quote-prototyping"
+              className="shrink-0 bg-black text-white border-2 border-black px-12 py-6 font-black tracking-[0.2em] uppercase text-lg hover:bg-transparent hover:text-black transition-all">
+              Upload CAD →
             </Link>
           </div>
         </section>

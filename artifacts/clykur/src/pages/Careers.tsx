@@ -1,115 +1,127 @@
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Link } from "wouter";
 import { Rocket, Globe2, Wallet, TrendingUp } from "lucide-react";
 
+const fadeUp = { hidden: { opacity: 0, y: 50 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } };
+
+const jobs = [
+  { title: "Senior Mechanical Engineer", dept: "Engineering", loc: "Munich, Germany", type: "Full-time" },
+  { title: "Automation Specialist", dept: "Manufacturing", loc: "Detroit, USA", type: "Full-time" },
+  { title: "CNC Machinist", dept: "Production", loc: "Seoul, South Korea", type: "Full-time" },
+  { title: "Quality Assurance Lead", dept: "QA", loc: "Singapore", type: "Full-time" },
+  { title: "Supply Chain Manager", dept: "Operations", loc: "London, UK", type: "Full-time" },
+  { title: "Process Engineer", dept: "Engineering", loc: "Toronto, Canada", type: "Full-time" },
+];
+
+const benefits = [
+  { icon: <Rocket size={32} />, title: "Cutting-Edge Tech", desc: "Work with the most advanced CNC, robotics, and automation systems in the industry." },
+  { icon: <Globe2 size={32} />, title: "Global Impact", desc: "Your work ships to aerospace, healthcare, energy, and automotive clients worldwide." },
+  { icon: <Wallet size={32} />, title: "Competitive Pay", desc: "Top-quartile compensation, performance bonuses, and equity participation at all levels." },
+  { icon: <TrendingUp size={32} />, title: "Growth Culture", desc: "Structured development paths, external conference budgets, and internal mobility." },
+];
+
 export default function Careers() {
-  const jobs = [
-    { title: "Senior Mechanical Engineer", dept: "Engineering", loc: "Munich, Germany" },
-    { title: "Automation Specialist", dept: "Manufacturing", loc: "Detroit, USA" },
-    { title: "CNC Machinist", dept: "Production", loc: "Seoul, South Korea" },
-    { title: "Quality Assurance Lead", dept: "QA", loc: "Singapore" },
-    { title: "Supply Chain Manager", dept: "Operations", loc: "London, UK" },
-    { title: "Process Engineer", dept: "Engineering", loc: "Toronto, Canada" }
-  ];
+  const { scrollYProgress } = useScroll();
 
   return (
     <div className="relative bg-[#050505] min-h-screen text-white overflow-x-hidden selection:bg-[#F97316] selection:text-white">
+      <motion.div className="fixed top-0 left-0 right-0 h-[3px] bg-[#F97316] z-50 origin-left" style={{ scaleX: scrollYProgress }} />
       <Navbar />
 
-      <main className="pt-32">
-        {/* Page Hero */}
-        <section className="relative py-32 px-6 container mx-auto flex flex-col items-center justify-center text-center overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[200px] font-black text-[#111111] z-0 select-none pointer-events-none">
-            03
+      <main>
+        {/* HERO */}
+        <section className="relative min-h-[70vh] flex items-end border-b-2 border-white overflow-hidden">
+          <div className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          <div className="absolute top-8 right-8 font-black text-[clamp(120px,18vw,260px)] leading-none text-[#0D0D0D] select-none pointer-events-none">03</div>
+          <div className="relative z-10 container mx-auto px-6 pb-16 pt-40">
+            <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+              <div className="inline-flex items-center gap-3 border-2 border-[#22C55E] px-4 py-2 mb-8">
+                <div className="w-2 h-2 bg-[#22C55E]" />
+                <span className="text-[#22C55E] font-bold text-xs tracking-[0.3em] uppercase">Now Hiring — 6 Open Roles</span>
+              </div>
+              <h1 className="text-[clamp(56px,10vw,120px)] font-black uppercase tracking-tighter leading-none mb-6">Careers</h1>
+              <p className="text-xl text-[#A1A1AA] font-medium max-w-lg">Join the engineers building infrastructure the world depends on.</p>
+            </motion.div>
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative z-10"
-          >
-            <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-6">
-              CAREERS
-            </h1>
-            <p className="text-xl md:text-2xl text-[#F97316] font-bold tracking-widest">
-              Join the engineers building the future.
-            </p>
-          </motion.div>
+          <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#22C55E]" />
         </section>
 
-        {/* WHY CLYKUR */}
-        <section className="py-24 px-6 container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl font-black uppercase tracking-widest mb-12 border-b-2 border-white pb-4">
-              WHY CLYKUR
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                { icon: <Rocket size={40} />, title: "Cutting-Edge Tech" },
-                { icon: <Globe2 size={40} />, title: "Global Impact" },
-                { icon: <Wallet size={40} />, title: "Competitive Pay" },
-                { icon: <TrendingUp size={40} />, title: "Growth Culture" }
-              ].map((benefit, idx) => (
-                <div key={idx} className="bg-[#0D0D0D] border-2 border-white p-8 hover:border-[#F97316] transition-colors text-center flex flex-col items-center">
-                  <div className="text-[#F97316] mb-6">{benefit.icon}</div>
-                  <h3 className="text-xl font-black uppercase tracking-widest">{benefit.title}</h3>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
-        {/* OPEN POSITIONS */}
-        <section className="py-24 px-6 container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl font-black uppercase tracking-widest mb-12 border-b-2 border-white pb-4">
-              OPEN POSITIONS
-            </h2>
-            <div className="grid grid-cols-1 gap-6">
-              {jobs.map((job, idx) => (
-                <div key={idx} className="bg-[#0D0D0D] border-2 border-white p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 hover:border-[#F97316] transition-colors">
-                  <div>
-                    <div className="flex gap-3 mb-4">
-                      <span className="px-3 py-1 border-2 border-[#F97316] text-[#F97316] text-xs font-bold uppercase tracking-widest">{job.dept}</span>
-                      <span className="px-3 py-1 border-2 border-white text-xs font-bold uppercase tracking-widest">Full-time</span>
-                    </div>
-                    <h3 className="text-2xl font-black uppercase tracking-wide mb-2">{job.title}</h3>
-                    <p className="text-gray-400 font-medium">{job.loc}</p>
+        {/* BENEFITS */}
+        <section className="border-b-2 border-white">
+          <div className="container mx-auto px-6 py-24">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="flex items-end justify-between border-b-2 border-white pb-8 mb-16">
+                <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter">Why Clykur</h2>
+                <span className="text-[#A1A1AA] font-bold tracking-[0.2em] uppercase text-xs">04 Reasons</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white border-2 border-white">
+                {benefits.map((b, i) => (
+                  <div key={i} className="bg-[#0D0D0D] p-10 flex flex-col gap-6 hover:bg-[#111111] transition-colors group">
+                    <div className="text-[#F97316] group-hover:scale-110 transition-transform w-fit">{b.icon}</div>
+                    <h3 className="text-xl font-black uppercase tracking-wide">{b.title}</h3>
+                    <p className="text-[#A1A1AA] font-medium text-sm leading-relaxed">{b.desc}</p>
                   </div>
-                  <button className="border-2 border-white px-8 py-3 font-bold tracking-widest uppercase hover:bg-white hover:text-[#000000] transition-colors whitespace-nowrap">
-                    APPLY NOW →
-                  </button>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Culture Quote */}
-        <section className="py-32 bg-[#111111] border-y-2 border-white text-center">
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-[#F97316]">
-                "We don't hire for roles. We hire for the future."
-              </h2>
+                ))}
+              </div>
             </motion.div>
           </div>
         </section>
 
+        {/* OPEN POSITIONS */}
+        <section className="border-b-2 border-white bg-[#0D0D0D]">
+          <div className="container mx-auto px-6 py-24">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="flex items-end justify-between border-b-2 border-white pb-8 mb-16">
+                <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter">Open Positions</h2>
+                <span className="text-[#22C55E] font-bold tracking-[0.2em] uppercase text-xs">{jobs.length} Roles</span>
+              </div>
+              <div className="flex flex-col gap-0 border-2 border-white divide-y-2 divide-white">
+                {jobs.map((job, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08 }}
+                    className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-8 py-8 bg-[#111111] hover:bg-[#050505] transition-colors group"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <div className="flex flex-wrap gap-3">
+                        <span className="border-2 border-[#F97316] text-[#F97316] px-3 py-1 text-xs font-black uppercase tracking-[0.2em]">{job.dept}</span>
+                        <span className="border-2 border-[#333] text-[#A1A1AA] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em]">{job.type}</span>
+                      </div>
+                      <h3 className="text-2xl font-black uppercase tracking-wide">{job.title}</h3>
+                      <p className="text-[#A1A1AA] font-medium text-sm">{job.loc}</p>
+                    </div>
+                    <button
+                      data-testid={`button-apply-${i}`}
+                      className="shrink-0 border-2 border-white px-8 py-4 font-black tracking-[0.2em] uppercase text-sm hover:bg-white hover:text-[#050505] transition-all group-hover:border-[#F97316] group-hover:text-[#F97316] group-hover:hover:bg-[#F97316] group-hover:hover:text-white"
+                    >
+                      Apply Now →
+                    </button>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* CULTURE QUOTE */}
+        <section className="py-40 border-b-2 border-white relative overflow-hidden">
+          <div className="absolute inset-0 opacity-5 pointer-events-none"
+            style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          <div className="container mx-auto px-6 relative z-10">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="text-[clamp(80px,12vw,160px)] font-black text-[#111111] leading-none select-none mb-8">"</div>
+              <h2 className="text-[clamp(28px,5vw,64px)] font-black uppercase tracking-tighter leading-tight max-w-4xl -mt-16">
+                We don't hire for roles.<br />
+                <span className="text-[#F97316]">We hire for the future.</span>
+              </h2>
+            </motion.div>
+          </div>
+        </section>
       </main>
 
       <Footer />

@@ -1,169 +1,188 @@
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Link } from "wouter";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 50 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
 
 export default function About() {
+  const { scrollYProgress } = useScroll();
+
   return (
     <div className="relative bg-[#050505] min-h-screen text-white overflow-x-hidden selection:bg-[#F97316] selection:text-white">
+      <motion.div className="fixed top-0 left-0 right-0 h-[3px] bg-[#F97316] z-50 origin-left" style={{ scaleX: scrollYProgress }} />
       <Navbar />
 
-      <main className="pt-32">
-        {/* Page Hero */}
-        <section className="relative py-32 px-6 container mx-auto flex flex-col items-center justify-center text-center overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[200px] font-black text-[#111111] z-0 select-none pointer-events-none">
-            01
+      <main>
+        {/* HERO */}
+        <section className="relative min-h-[70vh] flex items-end border-b-2 border-white overflow-hidden bg-[#050505]">
+          <div className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          <div className="absolute top-8 right-8 font-black text-[clamp(120px,18vw,260px)] leading-none text-[#0D0D0D] select-none pointer-events-none z-0">01</div>
+          <div className="relative z-10 container mx-auto px-6 pb-16 pt-40">
+            <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+              <div className="inline-flex items-center gap-3 border-2 border-[#F97316] px-4 py-2 mb-8">
+                <div className="w-2 h-2 bg-[#F97316]" />
+                <span className="text-[#F97316] font-bold text-xs tracking-[0.3em] uppercase">Company</span>
+              </div>
+              <h1 className="text-[clamp(56px,10vw,120px)] font-black uppercase tracking-tighter leading-none mb-6">
+                About<br /><span className="text-[#F97316]">Clykur</span>
+              </h1>
+              <p className="text-xl text-[#A1A1AA] font-medium max-w-lg">Built by engineers. Driven by precision. Scaled for the world.</p>
+            </motion.div>
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative z-10"
-          >
-            <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-6">
-              ABOUT US
-            </h1>
-            <p className="text-xl md:text-2xl text-[#F97316] font-bold tracking-widest">
-              Built by engineers. Driven by precision.
-            </p>
-          </motion.div>
+          {/* Corner markers */}
+          <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#F97316]" />
+          <div className="absolute top-24 right-0 w-8 h-8 border-t-2 border-r-2 border-[#FACC15]" />
         </section>
 
         {/* WHO WE ARE */}
-        <section className="py-24 px-6 container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-16"
-          >
-            <div>
-              <h2 className="text-3xl font-black uppercase tracking-widest mb-8 border-b-2 border-white pb-4">
-                WHO WE ARE
-              </h2>
-              <p className="text-xl leading-relaxed text-gray-300 font-medium">
-                Founded in 2004, Clykur Manufacturing was built on a simple premise: industrial engineering needs a new standard. Today, with over 500 engineers and global operations across 12 countries, we deliver uncompromising precision to the most demanding sectors on earth. We don't just build parts; we engineer the critical infrastructure that keeps the modern world moving.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-6">
-              <div className="border-2 border-white p-8 bg-[#0D0D0D]">
-                <div className="text-5xl font-black text-[#F97316] mb-2">20+ YEARS</div>
-                <div className="text-lg font-bold tracking-widest uppercase">Of Excellence</div>
-              </div>
-              <div className="border-2 border-white p-8 bg-[#0D0D0D]">
-                <div className="text-5xl font-black text-[#F97316] mb-2">500+</div>
-                <div className="text-lg font-bold tracking-widest uppercase">Engineers</div>
-              </div>
-              <div className="border-2 border-white p-8 bg-[#0D0D0D]">
-                <div className="text-5xl font-black text-[#F97316] mb-2">12</div>
-                <div className="text-lg font-bold tracking-widest uppercase">Countries</div>
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* OUR MISSION */}
-        <section className="py-32 bg-[#0D0D0D] border-y-2 border-white">
+        <section className="py-32 border-b-2 border-white">
           <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="max-w-4xl mx-auto border-l-4 border-[#F97316] pl-8 md:pl-12"
-            >
-              <h2 className="text-2xl font-black uppercase tracking-widest mb-6 text-[#F97316]">Our Mission</h2>
-              <p className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-tight">
-                To engineer manufacturing excellence that powers the world's most demanding industries.
-              </p>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+              <div className="lg:col-span-1 border-r-2 border-white mr-12 hidden lg:block">
+                <span className="text-xs font-bold tracking-[0.3em] uppercase text-[#A1A1AA] [writing-mode:vertical-rl] rotate-180 inline-block pt-4">Who We Are</span>
+              </div>
+              <div className="lg:col-span-5 pr-12 border-r-2 border-white">
+                <div className="text-[#FACC15] font-bold tracking-[0.3em] uppercase text-xs mb-6">— EST. 2004</div>
+                <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tight leading-none mb-8">Founded on<br />precision.</h2>
+                <p className="text-lg text-[#A1A1AA] font-medium leading-relaxed mb-6">
+                  Clykur Manufacturing was founded in 2004 on a single premise: the industrial sector deserved a new standard. Today, with over 500 engineers deployed across 12 countries, we deliver uncompromising precision to the most demanding sectors on earth.
+                </p>
+                <p className="text-lg text-[#A1A1AA] font-medium leading-relaxed">
+                  We don't build parts. We engineer the critical infrastructure that keeps the modern world moving.
+                </p>
+              </div>
+              <div className="lg:col-span-6 pl-12 pt-8 lg:pt-0">
+                <div className="grid grid-cols-1 gap-0 border-2 border-white divide-y-2 divide-white">
+                  {[
+                    { val: "20+", label: "Years of Operation", color: "#F97316" },
+                    { val: "500+", label: "Engineers Worldwide", color: "#FACC15" },
+                    { val: "12", label: "Countries", color: "#22C55E" },
+                    { val: "99.8%", label: "Quality Rate", color: "#F97316" },
+                  ].map((s) => (
+                    <div key={s.label} className="flex items-center justify-between px-8 py-6 bg-[#0D0D0D] hover:bg-[#111111] transition-colors">
+                      <span className="text-xs font-bold tracking-[0.3em] uppercase text-[#A1A1AA]">{s.label}</span>
+                      <span className="text-4xl font-black" style={{ color: s.color }}>{s.val}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           </div>
         </section>
 
-        {/* OUR VISION */}
-        <section className="py-24 px-6 container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
-          >
-            <div className="border-2 border-white bg-[#111111] p-8 aspect-square flex items-center justify-center">
-              <svg viewBox="0 0 100 100" className="w-full h-full stroke-white fill-none stroke-2">
-                <rect x="10" y="10" width="80" height="80" />
-                <circle cx="50" cy="50" r="20" />
-                <path d="M10 10 L90 90 M10 90 L90 10" />
-                <circle cx="50" cy="50" r="5" className="fill-[#F97316] stroke-none" />
-              </svg>
-            </div>
-            <div>
-              <h2 className="text-3xl font-black uppercase tracking-widest mb-8 border-b-2 border-white pb-4">
-                OUR VISION
+        {/* MISSION */}
+        <section className="py-32 bg-[#F97316] border-b-2 border-white">
+          <div className="container mx-auto px-6">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="text-black/50 font-bold tracking-[0.3em] uppercase text-xs mb-8">Our Mission</div>
+              <h2 className="text-[clamp(36px,6vw,80px)] font-black uppercase tracking-tighter leading-none text-black max-w-5xl">
+                To engineer manufacturing excellence that powers the world's most demanding industries.
               </h2>
-              <p className="text-xl leading-relaxed text-gray-300 font-medium">
-                We envision a future where manufacturing limitations no longer exist. By aggressively investing in automation, advanced materials, and human expertise, we are building the ultimate production ecosystem.
-              </p>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </section>
 
-        {/* OUR VALUES */}
-        <section className="py-24 px-6 container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl font-black uppercase tracking-widest mb-12 text-center">
-              OUR VALUES
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                { num: "01", title: "Precision", desc: "We measure success in microns. Absolute accuracy is our baseline." },
-                { num: "02", title: "Integrity", desc: "Honest timelines, transparent processes, and unyielding quality." },
-                { num: "03", title: "Innovation", desc: "Continuous improvement of every process, every single day." },
-                { num: "04", title: "Scale", desc: "Building systems capable of handling the most massive demands." }
-              ].map((val) => (
-                <div key={val.num} className="bg-[#0D0D0D] border-2 border-white p-10 hover:border-[#F97316] transition-colors">
-                  <div className="text-4xl font-black text-gray-700 mb-6">{val.num}</div>
-                  <h3 className="text-2xl font-black uppercase tracking-widest mb-4">{val.title}</h3>
-                  <p className="text-gray-400 font-medium">{val.desc}</p>
+        {/* VISION */}
+        <section className="py-32 border-b-2 border-white">
+          <div className="container mx-auto px-6">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+              <div className="border-r-2 border-white pr-16">
+                <div className="text-[#FACC15] font-bold tracking-[0.3em] uppercase text-xs mb-6">Our Vision</div>
+                <h2 className="text-5xl font-black uppercase tracking-tight leading-none mb-8">No limits.<br />Ever.</h2>
+                <p className="text-lg text-[#A1A1AA] font-medium leading-relaxed mb-6">
+                  We envision a future where manufacturing limitations no longer exist. By aggressively investing in automation, advanced materials, and human expertise, we are building the ultimate production ecosystem.
+                </p>
+                <p className="text-lg text-[#A1A1AA] font-medium leading-relaxed">
+                  Every process, every system, every hire at Clykur is chosen with this singular future in mind.
+                </p>
+              </div>
+              <div className="pl-16 flex items-center justify-center">
+                <div className="w-full aspect-square border-2 border-white bg-[#0D0D0D] relative overflow-hidden">
+                  <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "30px 30px" }} />
+                  <svg viewBox="0 0 400 400" className="w-full h-full p-12" fill="none">
+                    <motion.rect x="60" y="60" width="280" height="280" stroke="#ffffff" strokeWidth="2"
+                      initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 2 }} viewport={{ once: true }} />
+                    <motion.circle cx="200" cy="200" r="100" stroke="#F97316" strokeWidth="2" strokeDasharray="8 4"
+                      animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} style={{ originX: "200px", originY: "200px" }} />
+                    <motion.circle cx="200" cy="200" r="50" stroke="#FACC15" strokeWidth="2"
+                      initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.5, delay: 0.5 }} viewport={{ once: true }} />
+                    <circle cx="200" cy="200" r="8" fill="#F97316" />
+                    <line x1="60" y1="200" x2="340" y2="200" stroke="#333" strokeWidth="1" />
+                    <line x1="200" y1="60" x2="200" y2="340" stroke="#333" strokeWidth="1" />
+                  </svg>
+                  <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#F97316]" />
+                  <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#F97316]" />
                 </div>
-              ))}
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* VALUES */}
+        <section className="py-32 bg-[#0D0D0D] border-b-2 border-white">
+          <div className="container mx-auto px-6">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="flex items-end justify-between border-b-2 border-white pb-8 mb-16">
+                <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter">Our Values</h2>
+                <span className="text-[#A1A1AA] font-bold tracking-[0.2em] uppercase text-xs">04 Principles</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white">
+                {[
+                  { num: "01", title: "Precision", desc: "We measure success in microns. Absolute dimensional accuracy is our minimum acceptable standard, not a premium feature.", color: "#F97316" },
+                  { num: "02", title: "Integrity", desc: "Honest lead times, transparent processes, and unyielding quality commitments — even when they cost us.", color: "#FACC15" },
+                  { num: "03", title: "Innovation", desc: "Continuous improvement of every process, tool, and system. Complacency is the enemy of precision.", color: "#22C55E" },
+                  { num: "04", title: "Scale", desc: "Systems built to handle the most massive demands on earth, from one prototype to one million units.", color: "#F97316" },
+                ].map((v) => (
+                  <div key={v.num} className="bg-[#111111] p-12 hover:bg-[#050505] transition-colors group">
+                    <div className="text-7xl font-black mb-8 transition-colors" style={{ color: "#1a1a1a" }}>
+                      <span className="group-hover:text-[#2a2a2a] transition-colors">{v.num}</span>
+                    </div>
+                    <h3 className="text-3xl font-black uppercase tracking-wide mb-4" style={{ color: v.color }}>{v.title}</h3>
+                    <p className="text-[#A1A1AA] font-medium text-lg leading-relaxed">{v.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
         </section>
 
         {/* LEADERSHIP */}
-        <section className="py-24 px-6 container mx-auto border-t-2 border-white">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl font-black uppercase tracking-widest mb-12">
-              LEADERSHIP TEAM
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { name: "Marcus Webb", title: "Chief Executive Officer", initials: "MW" },
-                { name: "Dr. Anika Roth", title: "Chief Technology Officer", initials: "AR" },
-                { name: "James Okafor", title: "Chief Operating Officer", initials: "JO" }
-              ].map((leader) => (
-                <div key={leader.name} className="border-2 border-white bg-[#0D0D0D]">
-                  <div className="aspect-square border-b-2 border-white bg-[#111111] flex items-center justify-center">
-                    <div className="text-6xl font-black text-gray-700 tracking-tighter">{leader.initials}</div>
+        <section className="py-32 border-b-2 border-white">
+          <div className="container mx-auto px-6">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="flex items-end justify-between border-b-2 border-white pb-8 mb-16">
+                <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter">Leadership</h2>
+                <span className="text-[#A1A1AA] font-bold tracking-[0.2em] uppercase text-xs">Executive Team</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white">
+                {[
+                  { name: "Marcus Webb", title: "Chief Executive Officer", initials: "MW", bio: "25 years driving industrial innovation across 4 continents." },
+                  { name: "Dr. Anika Roth", title: "Chief Technology Officer", initials: "AR", bio: "Pioneer in adaptive CNC systems and precision robotics." },
+                  { name: "James Okafor", title: "Chief Operating Officer", initials: "JO", bio: "Scaled Clykur from 3 facilities to a 40-country operation." },
+                ].map((l) => (
+                  <div key={l.name} className="bg-[#0D0D0D] group hover:bg-[#111111] transition-colors">
+                    <div className="aspect-[4/3] border-b-2 border-white flex items-center justify-center relative overflow-hidden bg-[#111111]">
+                      <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
+                      <div className="relative z-10">
+                        <div className="text-7xl font-black text-[#222] group-hover:text-[#2a2a2a] transition-colors">{l.initials}</div>
+                      </div>
+                      <div className="absolute bottom-0 left-0 w-full h-1 bg-[#F97316] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                    <div className="p-8">
+                      <div className="text-[#F97316] font-bold text-xs tracking-[0.25em] uppercase mb-3">{l.title}</div>
+                      <h3 className="text-2xl font-black uppercase tracking-wide mb-3">{l.name}</h3>
+                      <p className="text-[#A1A1AA] font-medium">{l.bio}</p>
+                    </div>
                   </div>
-                  <div className="p-6">
-                    <div className="text-[#F97316] font-bold text-sm tracking-widest uppercase mb-2">{leader.title}</div>
-                    <h3 className="text-2xl font-black uppercase">{leader.name}</h3>
-                    <p className="text-gray-400 mt-4 text-sm font-medium">Driving industrial innovation forward.</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
         </section>
-
       </main>
 
       <Footer />
