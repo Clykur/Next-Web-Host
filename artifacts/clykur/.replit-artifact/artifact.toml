@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Clykur Manufacturing"
+version = "1.0.0"
+id = "artifacts/clykur"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20671
+
+[services.development]
+run = "pnpm --filter @workspace/clykur run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/clykur", "run", "build" ]
+publicDir = "artifacts/clykur/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20671"
+BASE_PATH = "/"
