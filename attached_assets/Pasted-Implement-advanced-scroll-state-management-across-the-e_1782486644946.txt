@@ -1,0 +1,47 @@
+Implement advanced scroll state management across the entire Next.js application.
+
+Requirements:
+
+1. Route Navigation Behavior
+- Whenever a user navigates to a new page using the navbar, buttons, links, or programmatic routing, the new page must always open from the very top (scroll position = 0).
+- Apply this behavior consistently across all routes.
+- Prevent the browser from preserving the previous page's scroll position when moving to a different route.
+
+2. Refresh Scroll Persistence
+- If a user refreshes the page (F5, Ctrl+R, browser refresh button, mobile refresh, etc.), restore the exact scroll position they were at before the refresh.
+- The page should automatically return to the same section and pixel position after reload.
+- This should work on all pages throughout the website.
+
+3. Browser Back/Forward Support
+- When users navigate using browser Back and Forward buttons, restore the previous scroll position naturally.
+- Preserve the browsing experience similar to native applications.
+
+4. Performance
+- Save scroll position efficiently without causing performance issues.
+- Use debounced or optimized scroll listeners.
+- Avoid layout shifts during restoration.
+
+5. Compatibility
+- Works with Next.js 15 App Router.
+- Works on desktop, tablet, and mobile devices.
+- Works across Chrome, Safari, Firefox, and Edge.
+
+6. User Experience
+- Page transitions should remain smooth.
+- Scroll restoration should feel seamless and unnoticeable.
+- No jumping, flickering, or delayed repositioning.
+
+7. Implementation Quality
+- Create a reusable global scroll management solution.
+- Use React hooks and App Router best practices.
+- Keep the code modular, clean, production-ready, and maintainable.
+
+Expected Behavior:
+
+✓ Clicking Home → opens Home at the top.
+✓ Clicking About → opens About at the top.
+✓ Clicking Services → opens Services at the top.
+✓ Refreshing any page → returns to the exact scroll position before refresh.
+✓ Browser Back → restores previous scroll position.
+✓ Browser Forward → restores previous scroll position.
+✓ Works consistently across the entire website.
