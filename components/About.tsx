@@ -25,7 +25,7 @@ export default function About() {
               <span className="text-accent">The Machine</span>
             </h2>
             <p className="text-base md:text-xl text-secondary font-medium leading-relaxed border-l-4 border-accent pl-4 md:pl-6">
-              Nexara is a heavy-duty manufacturing powerhouse. We don't just
+              Clykur Manufacturing is a heavy-duty manufacturing powerhouse. We don't just
               assemble parts; we engineer scalable solutions for the world's
               most demanding industries.
             </p>

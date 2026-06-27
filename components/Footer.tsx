@@ -25,7 +25,7 @@ export default function Footer() {
               href="/"
               className="inline-block text-3xl md:text-4xl font-black tracking-widest text-white mb-5 md:mb-6 hover:text-[#F97316] transition-colors"
             >
-              NEXARA
+              CLYKUR MANUFACTURING
             </Link>
             <p className="text-[#A1A1AA] max-w-sm mb-6 md:mb-8 font-medium text-sm md:text-base leading-relaxed">
               Precision engineering and heavy-duty manufacturing solutions for
@@ -109,7 +109,7 @@ export default function Footer() {
                 type="email"
                 placeholder="EMAIL ADDRESS"
                 data-testid="input-newsletter-email"
-                className="bg-transparent border-b-2 border-white px-4 py-3 text-white outline-none focus:border-[#F97316] uppercase text-xs tracking-widest placeholder-[#444]"
+                className="bg-transparent border-b-2 border-white px-4 py-3 text-white outline-none focus:border-[#F97316] uppercase text-xs tracking-widest placeholder-[#fff]"
               />
               <button
                 type="submit"
@@ -125,7 +125,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t-2 border-[#111111] pt-6 md:pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
           <div className="text-[#A1A1AA] text-xs font-medium tracking-widest">
-            &copy; {new Date().getFullYear()} NEXARA MANUFACTURING COMPANY. ALL
+            &copy; {new Date().getFullYear()} CLYKUR MANUFACTURING COMPANY. ALL
             RIGHTS RESERVED.
           </div>
           <div className="flex gap-4 md:gap-8 text-xs font-bold tracking-widest text-[#A1A1AA]">

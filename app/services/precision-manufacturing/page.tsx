@@ -166,7 +166,7 @@ export default function PrecisionMfg() {
                   last micron.
                 </h2>
                 <p className="text-base md:text-lg text-[#A1A1AA] font-medium leading-relaxed mb-5">
-                  Nexara's precision manufacturing division operates at the
+                  Clykur Manufacturing's precision manufacturing division operates at the
                   absolute frontier of what machining technology can achieve.
                   Every component has been subjected to multi-stage inspection
                   protocols ensuring dimensional accuracy that exceeds industry

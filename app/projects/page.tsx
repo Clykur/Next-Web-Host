@@ -138,7 +138,7 @@ export default function Projects() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white border-2 border-white"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {shown.map((proj, i) => (
                 <motion.div
@@ -151,34 +151,58 @@ export default function Projects() {
                 >
                   <div
                     data-testid={`card-project-${proj.id}`}
-                    className="bg-[#0D0D0D] p-6 md:p-10 h-full flex flex-col justify-between group hover:bg-[#111111] transition-colors cursor-pointer hover:-translate-y-1 hover:z-10 relative duration-200"
+                    className="
+              relative
+              h-full
+              bg-[#0D0D0D]
+              p-6
+              md:p-10
+              flex
+              flex-col
+              justify-between
+              group
+              cursor-pointer
+              transition-all
+              duration-300
+              border-2
+              border-transparent
+              hover:border-white
+              hover:bg-[#111111]
+              hover:-translate-y-2
+            "
                   >
                     <div>
                       <div className="flex justify-between items-start mb-6 md:mb-10">
-                        <span className="text-[clamp(40px,6vw,72px)] font-black leading-none text-[#1a1a1a] group-hover:text-[#F97316] transition-colors">
+                        <span className="text-[clamp(40px,6vw,72px)] font-black leading-none text-[#1a1a1a] group-hover:text-[#F97316] transition-colors duration-300">
                           {proj.id}
                         </span>
-                        <span className="border-2 border-[#333] px-2 md:px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#A1A1AA] group-hover:border-[#F97316] group-hover:text-[#F97316] transition-colors">
+
+                        <span className="border-2 border-[#333] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#A1A1AA] group-hover:border-[#F97316] group-hover:text-[#F97316] transition-colors duration-300">
                           {proj.industry}
                         </span>
                       </div>
-                      <h3 className="text-xl md:text-2xl font-black uppercase tracking-wide mb-3 md:mb-4">
+
+                      <h3 className="text-xl md:text-2xl font-black uppercase tracking-wide mb-4">
                         {proj.name}
                       </h3>
-                      <p className="text-[#A1A1AA] font-medium leading-relaxed mb-5 md:mb-8 text-sm md:text-base">
+
+                      <p className="text-[#A1A1AA] font-medium leading-relaxed mb-8">
                         {proj.desc}
                       </p>
+
                       <div className="inline-flex items-center gap-2 border-l-4 border-[#22C55E] pl-4">
                         <span className="text-[#22C55E] font-bold text-sm tracking-wide">
                           {proj.result}
                         </span>
                       </div>
                     </div>
-                    <div className="mt-8 md:mt-10 pt-5 md:pt-6 border-t-2 border-[#1a1a1a] group-hover:border-[#F97316] transition-colors flex items-center justify-between">
+
+                    <div className="mt-10 pt-6 border-t border-[#222] group-hover:border-[#F97316] transition-colors duration-300 flex items-center justify-between">
                       <span className="text-[#F97316] font-bold tracking-[0.2em] uppercase text-xs">
                         View Case Study
                       </span>
-                      <span className="text-[#F97316] text-xl font-black group-hover:translate-x-2 transition-transform inline-block">
+
+                      <span className="text-[#F97316] text-xl font-black group-hover:translate-x-2 transition-transform duration-300">
                         →
                       </span>
                     </div>

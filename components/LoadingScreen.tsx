@@ -16,7 +16,7 @@ export default function LoadingScreen() {
           style={{ borderRadius: "0" }} // overriding rounded-full for brutalist feel
         />
         <div className="text-4xl font-black tracking-widest text-primary uppercase">
-          NEXARA
+          Clykur Manufacturing
         </div>
         <div className="text-sm font-bold tracking-[0.3em] text-accent mt-4">
           SYSTEM INITIALIZATION

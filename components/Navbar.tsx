@@ -16,18 +16,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 w-full z-40 transition-all duration-300 border-b-2 border-border ${
-        scrolled
+      className={`fixed top-0 w-full z-40 transition-all duration-300 border-b-2 border-border ${scrolled
           ? "bg-[#050505]/90 backdrop-blur-md py-3 md:py-4"
           : "bg-[#050505] py-4 md:py-6"
-      }`}
+        }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <Link
           href="/"
           className="text-2xl md:text-3xl font-black tracking-widest text-primary hover:text-accent transition-colors"
         >
-          NEXARA
+          CLYKUR MANUFACTURING
         </Link>
 
         {/* Desktop Nav */}

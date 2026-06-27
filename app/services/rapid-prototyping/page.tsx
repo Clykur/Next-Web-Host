@@ -127,7 +127,7 @@ export default function RapidPrototyping() {
                   wins markets.
                 </h2>
                 <p className="text-base md:text-lg text-[#A1A1AA] font-medium leading-relaxed mb-5">
-                  Nexara's rapid prototyping division compresses the traditional
+                  Clykur Manufacturing's rapid prototyping division compresses the traditional
                   weeks-long development cycle into days, giving engineering
                   teams physical parts in hand before the market window closes.
                 </p>

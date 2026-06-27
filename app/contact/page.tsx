@@ -17,21 +17,21 @@ const offices = [
     country: "USA",
     label: "Headquarters",
     address: "4200 Industrial Blvd, Detroit, MI 48201",
-    email: "hq@nexara.com",
+    email: "info@clykur.com",
   },
   {
     city: "Munich",
     country: "Germany",
     label: "Europe",
     address: "Industriestraße 88, 80939 Munich",
-    email: "eu@nexara.com",
+    email: "info@clykur.com",
   },
   {
     city: "Singapore",
     country: "Singapore",
     label: "Asia-Pacific",
     address: "1 Engineering Drive, Singapore 117576",
-    email: "apac@nexara.com",
+    email: "info@clykur.com",
   },
 ];
 
@@ -221,7 +221,7 @@ export default function Contact() {
                     {
                       icon: <Mail size={16} />,
                       label: "General Enquiries",
-                      val: "contact@nexara.com",
+                      val: "info@clykur.com",
                     },
                     {
                       icon: <Phone size={16} />,

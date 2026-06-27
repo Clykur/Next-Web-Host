@@ -4,7 +4,7 @@ export default function Testimonials() {
   const reviews = [
     {
       quote:
-        "Nexara redefined our production timeline. Their automated assembly system increased our throughput by 400% without sacrificing a single micro-tolerance.",
+        "Clykur Manufacturing redefined our production timeline. Their automated assembly system increased our throughput by 400% without sacrificing a single micro-tolerance.",
       name: "Marcus Vane",
       title: "VP Engineering, Apex Aerospace",
     },
@@ -16,7 +16,7 @@ export default function Testimonials() {
     },
     {
       quote:
-        "In an industry where delays cost millions, Nexara's supply chain resilience and rapid prototyping kept us three steps ahead of the competition.",
+        "In an industry where delays cost millions, Clykur Manufacturing's supply chain resilience and rapid prototyping kept us three steps ahead of the competition.",
       name: "David Chen",
       title: "CTO, NextGen Automotive",
     },

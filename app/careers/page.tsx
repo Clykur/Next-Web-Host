@@ -131,7 +131,7 @@ export default function Careers() {
             >
               <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 border-b-2 border-white pb-8 mb-10 md:mb-16">
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter">
-                  Why Nexara
+                  Why Clykur Manufacturing
                 </h2>
                 <span className="text-[#A1A1AA] font-bold tracking-[0.2em] uppercase text-xs">
                   04 Reasons

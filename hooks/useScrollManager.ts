@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-const KEY_PREFIX = "nexara_scroll_";
+const KEY_PREFIX = "Clykur Manufacturing_scroll_";
 const DEBOUNCE_MS = 100;
 
 function storageKey(path: string) {

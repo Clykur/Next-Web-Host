@@ -5,20 +5,20 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import ScrollManager from "@/components/ScrollManager";
 
 export const metadata: Metadata = {
-  title: "Nexara — Advanced Manufacturing Company",
+  title: "Clykur Manufacturing — Advanced Manufacturing Company",
   description:
-    "Nexara Manufacturing Company — precision engineering, industrial automation, and scalable manufacturing solutions for global businesses.",
+    "Clykur Manufacturing Manufacturing Company — precision engineering, industrial automation, and scalable manufacturing solutions for global businesses.",
   openGraph: {
-    title: "Nexara — Advanced Manufacturing Company",
+    title: "Clykur Manufacturing — Advanced Manufacturing Company",
     description:
-      "Nexara Manufacturing Company — precision engineering, industrial automation, and scalable manufacturing solutions for global businesses.",
+      "Clykur Manufacturing Manufacturing Company — precision engineering, industrial automation, and scalable manufacturing solutions for global businesses.",
     images: ["/opengraph.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nexara — Advanced Manufacturing Company",
+    title: "Clykur Manufacturing — Advanced Manufacturing Company",
     description:
-      "Nexara Manufacturing Company — precision engineering, industrial automation, and scalable manufacturing solutions for global businesses.",
+      "Clykur Manufacturing Manufacturing Company — precision engineering, industrial automation, and scalable manufacturing solutions for global businesses.",
   },
 };
 

@@ -49,7 +49,7 @@ export default function About() {
               <h1 className="text-[clamp(48px,10vw,120px)] font-black uppercase tracking-tighter leading-none mb-4 md:mb-6">
                 About
                 <br />
-                <span className="text-[#F97316]">Nexara</span>
+                <span className="text-[#F97316]">Clykur Manufacturing</span>
               </h1>
               <p className="text-lg md:text-xl text-[#A1A1AA] font-medium max-w-lg">
                 Built by engineers. Driven by precision. Scaled for the world.
@@ -88,7 +88,7 @@ export default function About() {
                   precision.
                 </h2>
                 <p className="text-base md:text-lg text-[#A1A1AA] font-medium leading-relaxed mb-5">
-                  Nexara Manufacturing was founded in 2004 on a single premise:
+                  Clykur Manufacturing Manufacturing was founded in 2004 on a single premise:
                   the industrial sector deserved a new standard. Today, with
                   over 500 engineers deployed across 12 countries, we deliver
                   uncompromising precision to the most demanding sectors on
@@ -185,7 +185,7 @@ export default function About() {
                   production ecosystem.
                 </p>
                 <p className="text-base md:text-lg text-[#A1A1AA] font-medium leading-relaxed">
-                  Every process, every system, every hire at Nexara is chosen
+                  Every process, every system, every hire at Clykur Manufacturing is chosen
                   with this singular future in mind.
                 </p>
               </div>
@@ -371,7 +371,7 @@ export default function About() {
                     name: "James Okafor",
                     title: "Chief Operating Officer",
                     initials: "JO",
-                    bio: "Scaled Nexara from 3 facilities to a 40-country operation.",
+                    bio: "Scaled Clykur Manufacturing from 3 facilities to a 40-country operation.",
                   },
                 ].map((l) => (
                   <div

@@ -129,7 +129,7 @@ export default function SupplyChain() {
                 </h2>
                 <p className="text-base md:text-lg text-[#A1A1AA] font-medium leading-relaxed mb-5">
                   A world-class product deserves a world-class supply chain.
-                  Nexara's logistics and procurement teams manage the complete
+                  Clykur Manufacturing's logistics and procurement teams manage the complete
                   upstream and downstream flow of materials, components, and
                   finished goods across our global client base.
                 </p>
@@ -341,7 +341,7 @@ export default function SupplyChain() {
                     fontFamily="monospace"
                     letterSpacing="3"
                   >
-                    NEXARA GLOBAL OPERATIONS // 40+ COUNTRIES
+                    Clykur Manufacturing GLOBAL OPERATIONS // 40+ COUNTRIES
                   </text>
                 </svg>
               </div>

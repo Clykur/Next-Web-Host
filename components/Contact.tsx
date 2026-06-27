@@ -109,8 +109,8 @@ export default function Contact() {
                     Comm Channels
                   </div>
                   <div className="text-base md:text-lg font-medium space-y-1">
-                    <div>T: +1 (800) 555-0199</div>
-                    <div>E: operations@nexara.com</div>
+                    <div>Ph:+91 8179299096</div>
+                    <div>info@clykur.com</div>
                   </div>
                 </div>
                 <div>
